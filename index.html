@@ -82,18 +82,18 @@ dialog::backdrop{background:#3a2a5288}
 
   <form id="s1" class="card">
     <h1>A little 2027 surprise for you</h1>
-    <label for="name">Your name</label>
+    <label for="name">Your Name</label>
     <input id="name" required maxlength="40" autocomplete="given-name">
-    <button>Open surprise</button>
-    <button type="button" id="all">Share</button>
-    <p class="note" id="allmsg" role="status"></p>
+    <button>Open Surprise</button>
+    <!-- <button type="button" id="all">Share</button>
+    <p class="note" id="allmsg" role="status"></p> -->
   </form>
 
   <section id="s2" hidden>
     <div class="card">
     <h2 id="hello"></h2>
     <p>If you’re here, it means you’re a special one. 💛</p>
-    <p>Happy New Year 2027! May this year bring you calm mornings, brave choices, good health and people who make you laugh.</p>
+    <p>Happy New Year 2027.. May this year bring you calm mornings, brave choices, good health and people who make you laugh.</p>
     <p class="note">Tap the sky for fireworks 🎆</p>
     </div>
     <div class="card" id="wishes">
@@ -121,7 +121,7 @@ dialog::backdrop{background:#3a2a5288}
       <div class="chips" id="ideas" style="margin-top:8px"></div>
       <label for="man">What I’m manifesting</label>
       <textarea id="man" required maxlength="1000"></textarea>
-      <p class="note">💌 Your name and wish will be emailed to the friend who made this for you.</p>
+      <!-- <p class="note">💌 Your name and wish will be emailed to the friend who made this for you.</p> -->
       <button id="send">Make my wish come true ✨</button>
       <p id="err" role="alert"></p>
     </form>
@@ -312,7 +312,7 @@ function drawStory(){
   g.fillText(name,540,y+110,840);
   g.font="48px Nunito,sans-serif";
   msgs[pick].forEach((t,i)=>g.fillText(t,540,y+250+i*76));
-  g.font="700 56px Fraunces,serif";g.fillText("New year, new beginnings ✨",540,y+660,840);
+  g.font="700 56px Fraunces,serif";g.fillText("New Year, New Beginnings ✨",540,y+660,840);
   storyFile=null;
   cv2.toBlob(b=>{if(b)storyFile=new File([b],"my-2027-wish.png",{type:"image/png"})});
 }
