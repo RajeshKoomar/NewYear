@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your 2027 wish</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#1d1747;--plum:#4a2469;--paper:#fff7fb;--ink:#27173d;--gold:#ffc857;--rose:#ff7a9c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:17px/1.6 Nunito,sans-serif;color:var(--paper);background:linear-gradient(var(--sky),var(--plum)) fixed;display:grid;place-items:center;padding:24px}
+main{width:100%;max-width:440px;text-align:center}
+h1,h2{font-family:Fraunces,serif;line-height:1.15;margin:0 0 16px}
+h1{font-size:2.4rem} h2{font-size:1.8rem}
+.lantern{width:84px;height:110px;margin:0 auto 24px;border-radius:44% 44% 30% 30%;background:radial-gradient(circle at 50% 75%,#fff3c4,var(--gold) 40%,var(--rose));box-shadow:0 0 60px var(--gold);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.fly .lantern{animation:fly 3s ease-in forwards}
+@keyframes fly{to{transform:translateY(-70vh) scale(.3);opacity:0}}
+label{display:block;text-align:left;font-weight:700;margin:14px 0 4px}
+input,textarea{width:100%;font:inherit;padding:12px;border:0;border-radius:12px;background:var(--paper);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+button{font:700 1.05rem Nunito,sans-serif;margin-top:20px;width:100%;padding:14px;border:0;border-radius:40px;background:var(--gold);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.note{font-size:.85rem;opacity:.85}
+[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.lantern{animation:none!important}}
+body{background:radial-gradient(circle at 50% 0,#4b2a7b,#160f38 60%,#0d0a26) fixed;overflow-x:hidden}
+canvas,#float{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;padding:28px 22px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(8px)}
+.year{font:700 clamp(4.5rem,26vw,7rem)/1 Fraunces,serif;background:linear-gradient(100deg,var(--gold),#fff,var(--rose),var(--gold)) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;margin-bottom:12px}
+@keyframes shine{to{background-position:300%}}
+section:not([hidden]),form:not([hidden]){animation:pop .7s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.92)}}
+#float span{position:absolute;bottom:-40px;white-space:nowrap;font:700 1rem Fraunces,serif;color:var(--gold);opacity:.55;animation:rise 11s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#float{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips button{width:auto;margin:0;padding:6px 14px;font-size:.95rem;background:#ffffff22;color:var(--paper)}
+.chips button[aria-pressed=true]{background:var(--rose);color:var(--ink)}
+body{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px}
+main{padding:0;background:none;border:0;backdrop-filter:none}
+.card{padding:28px 22px;margin-bottom:20px;border-radius:28px;background:#ffffff14;border:1px solid #ffffff30}
+.sub{margin:12px 0 0;padding:20px 16px;border-radius:18px;color:var(--ink);font-weight:700}
+.sub:nth-of-type(1){background:#ffe3ec}
+.sub:nth-of-type(2){background:#fff1cc}
+.sub:nth-of-type(3){background:#dff5e3}
+.sub:nth-of-type(4){background:#dcefff}
+.sub:nth-of-type(5){background:#ece3ff}
+.sub:nth-of-type(6){background:#ffe6d6}
+:root{--ink:#3a2a52;--gold:#ffc35c;--rose:#ff8fab}
+body{color:var(--ink);background:linear-gradient(160deg,#fff4d6,#ffe3ec 50%,#dff1ff) fixed}
+.card{background:#ffffffc7;border-color:#fff;box-shadow:0 10px 30px #c9789a33}
+input,textarea{background:#fff;border:1px solid #e5c9d8}
+.chips button{background:#fff0d9;color:var(--ink)}
+.year{background-image:linear-gradient(100deg,#e8590c,#d6336c,#7048e8,#e8590c)}
+#float span{color:#c2255c}
+#wa{background:#25d366}
+#ig{background:linear-gradient(90deg,#ffd07a,#ff8fab,#c7a6ff)}
+dialog{width:min(90vw,340px);border:0;border-radius:24px;padding:26px 22px;text-align:center;background:#fffafc;color:var(--ink)}
+dialog::backdrop{background:#3a2a5288}
+#no{background:#f1e8f5;margin-top:10px}
+#yes{display:block;margin-top:20px;padding:14px;border-radius:40px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}
+#story{position:static;display:block;width:70%;height:auto;margin:0 auto;border-radius:18px;pointer-events:auto}
+.pick{display:flex;gap:12px;margin-top:12px}
+.pick input{height:48px;padding:4px}
+#photo{position:absolute;opacity:0;width:1px;height:1px}
+.upload{display:flex;flex-direction:column;align-items:center;gap:4px;margin:16px 0 0;padding:20px;text-align:center;border:2px dashed #d6336c;border-radius:20px;background:#fff0f5;color:#a61e4d;cursor:pointer}
+.upload small{font-weight:400;color:var(--ink)}
+.upload:hover{background:#ffe3ec}
+#photo:focus-visible+.upload{outline:3px solid var(--rose);outline-offset:2px}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="float" aria-hidden="true"></div>
+<main>
+  <div class="year">2027</div>
+
+  <form id="s1" class="card">
+    <h1>A little 2027 surprise for you</h1>
+    <label for="name">Your name</label>
+    <input id="name" required maxlength="40" autocomplete="given-name">
+    <button>Open Surprise</button>
+    <!-- <button type="button" id="all">Share</button> -->
+    <p class="note" id="allmsg" role="status"></p>
+  </form>
+
+  <section id="s2" hidden>
+    <div class="card">
+    <h2 id="hello"></h2>
+    <p>If you’re here, it means you’re a special one. 💛</p>
+    <p>Happy New Year 2027 May this year bring you calm mornings, brave choices, good health and people who make you laugh.</p>
+    <p class="note">Tap the sky for fireworks 🎆</p>
+    </div>
+    <div class="card" id="wishes">
+      <h2>Wishes for you</h2>
+      <p class="sub">🌅 January: a fresh start that feels light</p>
+      <p class="sub">💛 May your home be full of laughter</p>
+      <p class="sub">🌿 May your body and mind feel strong</p>
+      <p class="sub">🚀 May your hard work open new doors</p>
+      <p class="sub">🕊️ May worries leave and peace stay</p>
+      <p class="sub">🌟 December: may you look back and smile</p>
+    </div>
+    <div class="card" style="background:#fff1cc">
+      <h2><span class="who"></span>, you matter 🌟</h2>
+      <p>May 2027 give you as much warmth as you give others. You are stronger than you think, and good things can grow from every small step you take.</p>
+    </div>
+    <div class="card" style="background:#dff5e3">
+      <h2>Here’s to you, <span class="who"></span> 🌸</h2>
+      <p>May your days feel lighter, your dreams feel closer and your heart stay full. I hope this year gives you many reasons to smile.</p>
+    </div>
+    <form id="wish" class="card">
+      <p>Pick your word for 2027</p>
+      <div class="chips" id="moods"></div>
+      <label for="res">My 2027 resolutions</label>
+      <textarea id="res" required maxlength="1000"></textarea>
+      <div class="chips" id="ideas" style="margin-top:8px"></div>
+      <label for="man">What I’m manifesting</label>
+      <textarea id="man" required maxlength="1000"></textarea>
+      <!-- <p class="note">💌 Your name and wish will be emailed to the friend who made this for you.</p> -->
+      <button id="send">Make My Wish Come True ✨</button>
+      <p id="err" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="s3" class="card" hidden aria-live="polite">
+    <h2 id="done"></h2>
+    <p>Your wish will come true. Keep it close, take one small step at a time, and be kind to yourself on the slow days. I’m cheering for you. ✨</p>
+    <p class="note" id="status"></p>
+    <button type="button" id="luck">Open my lucky message 🥠</button>
+    <p id="fortune" aria-live="polite"></p>
+  </section>
+  <div class="card" id="maker" hidden>
+    <h2>Make your story or status</h2>
+    <canvas id="story" width="1080" height="1920" role="img" aria-label="Story preview"></canvas>
+    <input id="photo" type="file" accept="image/*">
+    <label for="photo" class="upload">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+      <span>Upload your photo</span>
+      <small>Optional. Tap to choose a picture</small>
+    </label>
+    <button type="button" id="nophoto" hidden>Remove photo</button>
+    <p>Pick your gradient colours</p>
+    <div class="chips" id="presets"></div>
+    <div class="pick"><input id="c1" type="color" value="#ffd6a5" aria-label="Top colour"><input id="c2" type="color" value="#cdb4ff" aria-label="Bottom colour"></div>
+    <button type="button" id="another">Get another message</button>
+    <button type="button" id="sharepic">Share to story or status</button>
+    <button type="button" id="save">Download image</button>
+    <p class="note" id="picmsg" role="status"></p>
+    <p class="note">Your photo stays on your device.</p>
+  </div>
+  <div class="card" id="share" hidden>
+    <h2>Share the good vibes</h2>
+    <button type="button" id="wa">Share on WhatsApp</button>
+    <button type="button" id="ig">Share on Instagram</button>
+    <button type="button" id="any">Share</button>
+    <p id="shared" class="note" role="status"></p>
+  </div>
+</main>
+<dialog id="pop" aria-labelledby="q">
+  <h2 id="q"></h2>
+  <p id="qtext"></p>
+  <a id="yes" target="_blank" rel="noopener">Yes, open it</a>
+  <button type="button" id="no">Cancel</button>
+</dialog>
+<script>
+// Wishes are emailed here
+const MY_EMAIL = "krishnak01032000@gmail.com";
+
+const $ = id => document.getElementById(id);
+const opened = new Date().toLocaleString();
+let name = "";
+
+$("s1").onsubmit = e => {
+  e.preventDefault();
+  name = $("name").value.trim();
+  if (!name) return;
+  $("hello").textContent = "Hi " + name + "!";
+  $("s1").hidden = true;
+  $("s2").hidden = false;
+  $("maker").hidden = false;
+  drawStory();
+  document.querySelectorAll(".who").forEach(x=>x.textContent=name);
+  $("share").hidden = false;
+  show(5);
+};
+
+$("wish").onsubmit = async e => {
+  e.preventDefault();
+  const preview = false;
+  $("send").disabled = true;
+  $("send").textContent = "Sending…";
+  $("err").textContent = "";
+  try {
+    if (!preview) {
+      const r = await fetch("https://formsubmit.co/ajax/" + MY_EMAIL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", Accept: "application/json"},
+        body: JSON.stringify({
+          _subject: "New 2027 wish from " + name,
+          Name: name,
+          "Word for 2027": word || "Not picked",
+          Resolutions: $("res").value,
+          Manifestations: $("man").value,
+          "Page opened": opened,
+          "Wish sent": new Date().toLocaleString()
+        })
+      });
+      const data = await r.json();
+      if (!r.ok || String(data.success) !== "true") throw new Error(data.message || "Error " + r.status);
+    }
+    $("done").textContent = name + ", your wish is on its way";
+    $("status").textContent = preview ? "Preview mode: no email was sent." : "";
+    $("s2").hidden = true;
+    $("s3").hidden = false;
+    show(10);
+    scrollTo(0,0);
+  } catch (ex) {
+    $("err").textContent = "Your wish didn’t send. Reason: " + ex.message;
+    $("send").disabled = false;
+    $("send").textContent = "Make my wish come true ✨";
+  }
+};
+
+const cv=$("sky"),c=cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let parts=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};
+size();addEventListener("resize",size);
+function burst(x=Math.random()*cv.width,y=Math.random()*cv.height*.6){
+  if(still)return;
+  const h=Math.random()*360;
+  for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*3;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}
+}
+(function draw(){
+  c.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.012;
+    c.globalAlpha=Math.max(p.l,0);c.fillStyle=`hsl(${p.h},85%,55%)`;
+    c.beginPath();c.arc(p.x,p.y,2.2,0,7);c.fill()}
+  requestAnimationFrame(draw);
+})();
+const show=n=>{for(let i=0;i<n;i++)setTimeout(burst,i*350)};
+const words=["Happy New Year ✨","Good health 🌿","Big dreams 🌙","Joy and love 💛","Success 🚀","Peace 🕊️"];
+let w=0;
+setInterval(()=>{if(still||document.hidden)return;
+  const t=document.createElement("span");t.textContent=words[w++%words.length];
+  t.style.left=Math.random()*65+"%";$("float").append(t);setTimeout(()=>t.remove(),11000)},1600);
+setInterval(()=>{if(!document.hidden)burst()},2200);
+show(3);
+
+let word="";
+function chips(box,list,tap){for(const t of list){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>tap(b,t);$(box).append(b)}}
+chips("moods",["Growth","Peace","Courage","Health","Love"],(b,t)=>{word=t;for(const x of $("moods").children)x.setAttribute("aria-pressed",x===b);burst()});
+chips("ideas",["+ Exercise more","+ Read books","+ Save money","+ Learn a skill"],(b,t)=>{const r=$("res");r.value=(r.value?r.value+"\n":"")+t.slice(2);b.disabled=true});
+const luck=["A happy surprise is closer than you think.","Your patience will pay off this year.","Someone new will make you smile.","A brave step will open a good door.","Your hard work will be noticed."];
+let last=-1;
+$("luck").onclick=()=>{let i;do{i=Math.floor(Math.random()*luck.length)}while(i===last);last=i;$("fortune").textContent=luck[i];show(2)};
+addEventListener("pointerdown",e=>{if(!e.target.closest("input,textarea,button,label"))burst(e.clientX,e.clientY)});
+
+
+const url=location.href.split("#")[0],msg="I have a 2027 New Year surprise for you ✨";
+const phone=/Android|iPhone|iPad/i.test(navigator.userAgent);
+let app="";
+function ask(name){app=name;$("q").textContent="Open "+name+"?";
+  $("qtext").textContent=name==="WhatsApp"?"Are you sure you want to open WhatsApp to share this website?":"Your website link will be copied. Paste it in Instagram to share.";
+  $("yes").href=name==="WhatsApp"?"https://wa.me/?text="+encodeURIComponent(msg+" "+url):"https://www.instagram.com/";
+  $("pop").showModal()}
+$("wa").onclick=()=>ask("WhatsApp");
+$("ig").onclick=()=>ask("Instagram");
+$("no").onclick=()=>$("pop").close();
+$("yes").onclick=()=>{
+  if(app==="Instagram"){
+    const fail=()=>$("shared").textContent="Copy the link from your browser’s address bar, then paste it in Instagram.";
+    try{navigator.clipboard.writeText(url).then(()=>$("shared").textContent="Link copied.",fail)}catch{fail()}
+  }
+  setTimeout(()=>$("pop").close(),300);
+};
+$("all").onclick=async()=>{
+  try{
+    if(navigator.share)await navigator.share({title:"2027 wish",text:msg,url});
+    else{await navigator.clipboard.writeText(url);$("allmsg").textContent="Link copied. Paste it in any app."}
+  }catch(e){if(e.name!=="AbortError")$("allmsg").textContent="Copy the link from your browser’s address bar to share it."}
+};
+$("any").onclick=async()=>{
+  await $("all").onclick();
+  $("shared").textContent=$("allmsg").textContent;
+};
+
+const msgs=[["May this year bring you", "good health, big dreams,", "happy surprises and", "people who make you smile."], ["May every new morning", "give you fresh hope", "and every evening", "a peaceful heart."], ["Dream a little bigger,", "walk a little braver.", "Beautiful things are", "waiting for you."], ["May your home be warm,", "your mind be calm", "and your days be full", "of laughter and love."], ["New doors, new chances,", "new reasons to shine.", "May 2027 be kind to you", "in every way."], ["Grow at your own pace.", "Every small step counts,", "and your best chapters", "are still being written."], ["May your hard work bloom,", "your worries grow light", "and your wishes find", "their way to you."], ["Here’s to new friends,", "old favourites and", "sweet moments you will", "remember for years."], ["Be gentle with yourself,", "be proud of how far", "you have come, and smile", "at what comes next."], ["May luck walk beside you,", "joy find you often and", "your heart always have", "something to hope for."], ["Let go of old worries,", "hold on to hope and", "step into a year", "full of fresh chances."], ["May your smile be bright,", "your sleep be sweet", "and your days be filled", "with little wins."], ["This year, choose joy,", "choose courage and", "never forget how much", "you are capable of."], ["May your plans take shape,", "your efforts pay off", "and your heart feel", "proud and happy."], ["Sunny days ahead,", "kind people around,", "and many moments that", "feel like home."], ["A new year, a new page.", "Fill it with stories", "you will love to", "read again someday."], ["May love find you,", "peace stay with you", "and good news arrive", "when you least expect it."], ["Keep your dreams close", "and your hopes high.", "Your time to shine", "can start today."], ["Wishing you more laughter,", "less stress, good food", "and great company", "all year long."], ["May 2027 surprise you", "in the sweetest ways", "and leave you with", "memories to treasure."]];
+let pick=Math.floor(Math.random()*msgs.length);
+let pic=null,storyFile=null;
+function drawStory(){
+  const cv2=$("story"),g=cv2.getContext("2d"),grad=g.createLinearGradient(0,0,1080,1920);
+  grad.addColorStop(0,$("c1").value);grad.addColorStop(1,$("c2").value);
+  g.fillStyle=grad;g.fillRect(0,0,1080,1920);
+  g.fillStyle="rgba(255,255,255,.85)";g.beginPath();g.roundRect(80,pic?800:520,920,pic?920:980,60);g.fill();
+  g.textAlign="center";g.fillStyle="#3a2a52";
+  g.font="700 220px Fraunces,serif";g.fillText("2027",540,pic?250:360);
+  if(pic){
+    const d=Math.min(pic.width,pic.height);
+    g.save();g.beginPath();g.arc(540,540,210,0,7);g.clip();
+    g.drawImage(pic,(pic.width-d)/2,(pic.height-d)/2,d,d,330,330,420,420);g.restore();
+    g.strokeStyle="#fff";g.lineWidth=16;g.beginPath();g.arc(540,540,210,0,7);g.stroke();
+  }
+  let y=pic?940:700;
+  g.font="700 76px Fraunces,serif";g.fillText("Happy New Year",540,y);
+  g.fillText(name,540,y+110,840);
+  g.font="48px Nunito,sans-serif";
+  msgs[pick].forEach((t,i)=>g.fillText(t,540,y+250+i*76));
+  g.font="700 56px Fraunces,serif";g.fillText("New year, new beginnings ✨",540,y+660,840);
+  storyFile=null;
+  cv2.toBlob(b=>{if(b)storyFile=new File([b],"my-2027-wish.png",{type:"image/png"})});
+}
+$("photo").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{pic=img;$("nophoto").hidden=false;drawStory();URL.revokeObjectURL(u)};
+  img.onerror=()=>{$("picmsg").textContent="That photo couldn’t open. Try a JPG or PNG."};
+  img.src=u;
+};
+$("nophoto").onclick=()=>{pic=null;$("photo").value="";$("nophoto").hidden=true;drawStory()};
+$("c1").oninput=$("c2").oninput=drawStory;
+for(const [t,a,b] of [["Sunrise","#ffd6a5","#ff8fab"],["Lavender","#e0c3fc","#8ec5fc"],["Fresh","#fdfbb0","#84fab0"],["Night","#30275e","#b5508a"]]){
+  const x=document.createElement("button");x.type="button";x.textContent=t;
+  x.onclick=()=>{$("c1").value=a;$("c2").value=b;drawStory()};$("presets").append(x)}
+function saveStory(){
+  if(!storyFile)return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(storyFile);a.download=storyFile.name;a.click();
+  $("picmsg").textContent="Image downloaded. Add it to your story or status from your photos.";
+}
+$("save").onclick=saveStory;
+$("another").onclick=()=>{pick=(pick+1)%msgs.length;drawStory()};
+$("sharepic").onclick=async()=>{
+  if(!storyFile)return;
+  if(navigator.canShare?.({files:[storyFile]})){
+    try{await navigator.share({files:[storyFile]})}catch(e){if(e.name!=="AbortError")saveStory()}
+  }else saveStory();
+};
+document.fonts.ready.then(drawStory);
+</script>
+</body>
+</html>
