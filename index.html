@@ -349,6 +349,13 @@ music.onplay=()=>{$("mute").textContent="🔊";$("mute").setAttribute("aria-labe
 music.onpause=()=>{$("mute").textContent="🔇";$("mute").setAttribute("aria-label","Play music")};
 music.onerror=()=>{$("mute").hidden=true};
 $("mute").onclick=()=>music.paused?playMusic():music.pause();
+// Play only while this tab is on screen
+let resume=false;
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){resume=resume||!music.paused;music.pause()}
+  else if(resume){resume=false;playMusic()}
+});
+addEventListener("pagehide",()=>music.pause());
 </script>
 </body>
 </html>
