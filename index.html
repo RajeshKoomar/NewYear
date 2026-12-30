@@ -69,6 +69,7 @@ dialog::backdrop{background:#3a2a5288}
 .upload small{font-weight:400;color:var(--ink)}
 .upload:hover{background:#ffe3ec}
 #photo:focus-visible+.upload{outline:3px solid var(--rose);outline-offset:2px}
+#mute{position:fixed;top:14px;right:14px;z-index:2;width:46px;height:46px;margin:0;padding:0;background:#fff;box-shadow:0 4px 14px #c9789a55}
 </style>
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -77,6 +78,8 @@ dialog::backdrop{background:#3a2a5288}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <div id="float" aria-hidden="true"></div>
+<audio id="music" src="music/Tuu%20Music.mpeg" loop preload="auto"></audio>
+<button type="button" id="mute" aria-label="Pause music" hidden>🔊</button>
 <main>
   <div class="year">2027</div>
 
@@ -84,16 +87,15 @@ dialog::backdrop{background:#3a2a5288}
     <h1>A little 2027 surprise for you</h1>
     <label for="name">Your Name</label>
     <input id="name" required maxlength="40" autocomplete="given-name">
-    <button>Open Surprise</button>
-    <button type="button" id="all" style="display:none">Share</button> 
-    <!-- <p class="note" id="allmsg" role="status"></p>  -->
+    <button>Open surprise</button>
+    <button type="button" id="all" style="display:none">Share</button>
   </form>
 
   <section id="s2" hidden>
     <div class="card">
     <h2 id="hello"></h2>
     <p>If you’re here, it means you’re a special one. 💛</p>
-    <p>Happy New Year 2027.. May this year bring you calm mornings, brave choices, good health and people who make you laugh.</p>
+    <p>Happy New Year 2027! May this year bring you calm mornings, brave choices, good health and people who make you laugh.</p>
     <p class="note">Tap the sky for fireworks 🎆</p>
     </div>
     <div class="card" id="wishes">
@@ -121,7 +123,7 @@ dialog::backdrop{background:#3a2a5288}
       <div class="chips" id="ideas" style="margin-top:8px"></div>
       <label for="man">What I’m manifesting</label>
       <textarea id="man" required maxlength="1000"></textarea>
-      <!-- <p class="note">💌 Your name and wish will be emailed to the friend who made this for you.</p> -->
+      <p class="note">💌 Your name and wish will be emailed to the friend who made this for you.</p>
       <button id="send">Make my wish come true ✨</button>
       <p id="err" role="alert"></p>
     </form>
@@ -187,6 +189,8 @@ $("s1").onsubmit = e => {
   document.querySelectorAll(".who").forEach(x=>x.textContent=name);
   $("share").hidden = false;
   show(5);
+  $("mute").hidden = false;
+  playMusic();
 };
 
 $("wish").onsubmit = async e => {
@@ -280,15 +284,11 @@ $("yes").onclick=()=>{
   }
   setTimeout(()=>$("pop").close(),300);
 };
-$("all").onclick=async()=>{
+$("any").onclick=async()=>{
   try{
     if(navigator.share)await navigator.share({title:"2027 wish",text:msg,url});
-    else{await navigator.clipboard.writeText(url);$("allmsg").textContent="Link copied. Paste it in any app."}
-  }catch(e){if(e.name!=="AbortError")$("allmsg").textContent="Copy the link from your browser’s address bar to share it."}
-};
-$("any").onclick=async()=>{
-  await $("all").onclick();
-  $("shared").textContent=$("allmsg").textContent;
+    else{await navigator.clipboard.writeText(url);$("shared").textContent="Link copied. Paste it in any app."}
+  }catch(e){if(e.name!=="AbortError")$("shared").textContent="Copy the link from your browser’s address bar to share it."}
 };
 
 const msgs=[["May this year bring you", "good health, big dreams,", "happy surprises and", "people who make you smile."], ["May every new morning", "give you fresh hope", "and every evening", "a peaceful heart."], ["Dream a little bigger,", "walk a little braver.", "Beautiful things are", "waiting for you."], ["May your home be warm,", "your mind be calm", "and your days be full", "of laughter and love."], ["New doors, new chances,", "new reasons to shine.", "May 2027 be kind to you", "in every way."], ["Grow at your own pace.", "Every small step counts,", "and your best chapters", "are still being written."], ["May your hard work bloom,", "your worries grow light", "and your wishes find", "their way to you."], ["Here’s to new friends,", "old favourites and", "sweet moments you will", "remember for years."], ["Be gentle with yourself,", "be proud of how far", "you have come, and smile", "at what comes next."], ["May luck walk beside you,", "joy find you often and", "your heart always have", "something to hope for."], ["Let go of old worries,", "hold on to hope and", "step into a year", "full of fresh chances."], ["May your smile be bright,", "your sleep be sweet", "and your days be filled", "with little wins."], ["This year, choose joy,", "choose courage and", "never forget how much", "you are capable of."], ["May your plans take shape,", "your efforts pay off", "and your heart feel", "proud and happy."], ["Sunny days ahead,", "kind people around,", "and many moments that", "feel like home."], ["A new year, a new page.", "Fill it with stories", "you will love to", "read again someday."], ["May love find you,", "peace stay with you", "and good news arrive", "when you least expect it."], ["Keep your dreams close", "and your hopes high.", "Your time to shine", "can start today."], ["Wishing you more laughter,", "less stress, good food", "and great company", "all year long."], ["May 2027 surprise you", "in the sweetest ways", "and leave you with", "memories to treasure."]];
@@ -342,6 +342,13 @@ $("sharepic").onclick=async()=>{
   }else saveStory();
 };
 document.fonts.ready.then(drawStory);
+
+const music=$("music");
+function playMusic(){music.play().catch(()=>{})}
+music.onplay=()=>{$("mute").textContent="🔊";$("mute").setAttribute("aria-label","Pause music")};
+music.onpause=()=>{$("mute").textContent="🔇";$("mute").setAttribute("aria-label","Play music")};
+music.onerror=()=>{$("mute").hidden=true};
+$("mute").onclick=()=>music.paused?playMusic():music.pause();
 </script>
 </body>
 </html>
